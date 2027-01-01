@@ -1,5 +1,7 @@
 # AI Engineering Teaching Lab Pack
 
+**Pull requests are welcome!** I’d love to see new exercises, clearer explanations, and fixes that help students run the labs offline. [See how to contribute](#contributing).
+
 A classroom-ready, offline-first curriculum for teaching practical AI engineering at Perforce. Every lab runs 100% locally with Python 3.11+ and the standard library using deterministic mock providers—no GPU, no external API keys, and no cloud spend required for classroom delivery.
 
 ## Syllabus Overview
