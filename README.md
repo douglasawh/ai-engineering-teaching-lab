@@ -64,7 +64,7 @@ export LAB_LLM_MODEL="your-approved-model"
 
 ### Reference Pattern: `duckai-harness` (Optional)
 
-This repository has **zero dependency** on `duckai-harness`, but uses the same loopback OpenAI-compatible interface pattern (`http://127.0.0.1:<port>/v1`). Instructors who want a compliant, single-flight loopback wrapper for classroom demos can optionally pair these labs with [`douglasawh/duckai-harness`](https://github.com/douglasawh/duckai-harness) (or any local OpenAI-compatible runtime such as vLLM or Ollama) without modifying lab code.
+This repository has **zero dependency** on `duckai-harness`, but uses the same loopback OpenAI-compatible interface pattern (`http://127.0.0.1:<port>/v1`). Instructors who want a compliant, single-flight loopback wrapper for classroom demos can optionally pair these labs with [`douglasawh/duckai-harnass`](https://github.com/douglasawh/duckai-harnass) (or any local OpenAI-compatible runtime such as vLLM or Ollama) without modifying lab code.
 
 ## Compliance & Policy
 

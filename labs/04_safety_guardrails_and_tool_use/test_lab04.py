@@ -38,6 +38,16 @@ def test_validate_tool_call_enforces_allowlist_and_schema() -> None:
     )
 
 
+def test_validate_tool_call_rejects_bool_for_int_schema() -> None:
+    allowlist = {"list_tickets": {"args": {"limit": int}, "requires_approval": False}}
+    errors = lab.validate_tool_call(
+        {"name": "list_tickets", "arguments": {"limit": True}},
+        allowlist=allowlist,
+    )
+    assert len(errors) == 1
+    assert "must be int" in errors[0]
+
+
 def test_execute_tool_runs_safe_read_only_tool() -> None:
     handlers = {"lookup_ticket": lambda ticket_id: {"id": ticket_id, "status": "open"}}
     outcome = lab.execute_tool_with_guardrails(

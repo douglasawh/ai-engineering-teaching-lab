@@ -35,7 +35,10 @@ def score_schema_validity(
         return False, None
     if not isinstance(parsed, dict):
         return False, None
-    if not all(key in parsed and isinstance(parsed[key], str) for key in required_keys):
+    if not all(
+        key in parsed and isinstance(parsed[key], str) and parsed[key].strip()
+        for key in required_keys
+    ):
         return False, None
     return True, parsed
 
@@ -113,6 +116,9 @@ def compare_runs(
     max_regression: float = 0.0,
 ) -> dict[str, Any]:
     """Compare baseline vs. candidate summaries and report regressions."""
+    if max_regression < 0:
+        raise ValueError("max_regression must be >= 0.")
+
     deltas = {
         "accuracy": round(candidate["accuracy"] - baseline["accuracy"], 4),
         "faithfulness": round(candidate["faithfulness"] - baseline["faithfulness"], 4),
@@ -170,6 +176,8 @@ def main(argv: list[str] | None = None) -> int:
         help="Maximum allowed drop on quality metrics before failing.",
     )
     args = parser.parse_args(argv)
+    if args.max_regression < 0:
+        parser.error("--max-regression must be >= 0.")
 
     dataset = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     baseline = evaluate_run(dataset, baseline_runner)

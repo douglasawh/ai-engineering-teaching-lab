@@ -19,7 +19,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["labs"]
+testpaths = ["labs", "tests"]
 python_files = ["test_*.py"]
 addopts = "-ra"
 

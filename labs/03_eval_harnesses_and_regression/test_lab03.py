@@ -7,6 +7,8 @@ import json
 import os
 from pathlib import Path
 
+import pytest
+
 LAB_DIR = Path(__file__).parent
 TARGET = os.getenv("LAB_TARGET", "solution")
 MODULE_PATH = LAB_DIR / f"{TARGET}.py"
@@ -32,6 +34,10 @@ def test_score_schema_validity_accepts_valid_and_rejects_bad() -> None:
 
     ok_raw, _ = lab.score_schema_validity("not json")
     assert ok_raw is False
+
+    ok_blank, parsed_blank = lab.score_schema_validity('{"label": "a", "answer": "   "}')
+    assert ok_blank is False
+    assert parsed_blank is None
 
 
 def test_score_faithfulness_measures_overlap() -> None:
@@ -71,6 +77,17 @@ def test_compare_runs_flags_regression() -> None:
     diff = lab.compare_runs(baseline, candidate, max_regression=0.0)
     assert diff["passed"] is False
     assert len(diff["regressions"]) == 3
+
+
+def test_compare_runs_rejects_negative_max_regression() -> None:
+    summary = {
+        "accuracy": 1.0,
+        "faithfulness": 1.0,
+        "schema_valid_rate": 1.0,
+        "avg_latency_ms": 5.0,
+    }
+    with pytest.raises(ValueError, match=">= 0"):
+        lab.compare_runs(summary, summary, max_regression=-0.1)
 
 
 def test_cli_exit_codes() -> None:

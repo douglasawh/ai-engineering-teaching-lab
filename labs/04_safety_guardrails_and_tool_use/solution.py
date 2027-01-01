@@ -89,10 +89,14 @@ def validate_tool_call(
         errors.append(f"Unexpected arguments for '{tool_name}': {extra}")
 
     for arg_name, expected_type in schema.items():
-        if arg_name in args and not isinstance(args[arg_name], expected_type):
+        if arg_name not in args:
+            continue
+        value = args[arg_name]
+        is_bool_for_num = expected_type in (int, float) and isinstance(value, bool)
+        if is_bool_for_num or not isinstance(value, expected_type):
             errors.append(
                 f"Argument '{arg_name}' must be {expected_type.__name__}, "
-                f"got {type(args[arg_name]).__name__}."
+                f"got {type(value).__name__}."
             )
 
     return errors

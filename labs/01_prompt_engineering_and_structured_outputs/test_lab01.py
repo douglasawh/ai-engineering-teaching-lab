@@ -97,6 +97,28 @@ def test_classify_with_repair_exhausts_attempts() -> None:
         lab.classify_with_repair("Broken", always_bad, max_attempts=2)
 
 
+def test_extract_json_object_skips_non_json_braces_in_prose() -> None:
+    raw = (
+        "Note {draft} before output: "
+        '{"category": "bug", "severity": "low", "summary": "Minor glitch", '
+        '"needs_escalation": false}'
+    )
+    parsed = lab.extract_json_object(raw)
+    assert parsed["category"] == "bug"
+    assert parsed["needs_escalation"] is False
+
+
+def test_validate_ticket_output_rejects_overlong_summary() -> None:
+    payload = {
+        "category": "bug",
+        "severity": "low",
+        "summary": "x" * 141,
+        "needs_escalation": False,
+    }
+    errors = lab.validate_ticket_output(payload)
+    assert any("140" in err for err in errors)
+
+
 def test_dataset_matches_mock_provider() -> None:
     tickets = json.loads((LAB_DIR / "data" / "support_tickets.json").read_text(encoding="utf-8"))
     for ticket in tickets:

@@ -43,6 +43,8 @@ def build_classification_prompt(ticket_text: str) -> list[dict[str, str]]:
 
 def extract_json_object(raw_text: str) -> dict[str, Any]:
     """Parse and return the first JSON object found in raw_text."""
+    if not isinstance(raw_text, str):
+        raise ValueError("Model response must be a string; expected a JSON object.")
     stripped = raw_text.strip()
     if not stripped:
         raise ValueError("Empty model response; expected a JSON object.")
@@ -60,6 +62,17 @@ def extract_json_object(raw_text: str) -> dict[str, Any]:
     for candidate in candidates:
         try:
             parsed = json.loads(candidate)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(parsed, dict):
+            return parsed
+
+    decoder = json.JSONDecoder()
+    for idx, ch in enumerate(stripped):
+        if ch != "{":
+            continue
+        try:
+            parsed, _ = decoder.raw_decode(stripped, idx)
         except json.JSONDecodeError:
             continue
         if isinstance(parsed, dict):
@@ -88,10 +101,12 @@ def validate_ticket_output(payload: dict[str, Any]) -> list[str]:
             f"Invalid severity '{payload['severity']}'; expected one of {ALLOWED_SEVERITIES}."
         )
 
-    if "summary" in payload and (
-        not isinstance(payload["summary"], str) or not payload["summary"].strip()
-    ):
-        errors.append("Field 'summary' must be a non-empty string.")
+    if "summary" in payload:
+        summary = payload["summary"]
+        if not isinstance(summary, str) or not summary.strip():
+            errors.append("Field 'summary' must be a non-empty string.")
+        elif len(summary.strip()) > 140:
+            errors.append("Field 'summary' must be <= 140 characters.")
 
     if "needs_escalation" in payload and not isinstance(payload["needs_escalation"], bool):
         errors.append("Field 'needs_escalation' must be a boolean.")
