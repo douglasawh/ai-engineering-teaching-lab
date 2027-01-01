@@ -1,0 +1,37 @@
+[
+  {
+    "id": "TKT-101",
+    "text": "Production CI builds fail with HTTP 500 whenever a branch name contains a forward slash. Blocking tonight's release.",
+    "expected_category": "bug",
+    "expected_severity": "critical",
+    "expected_needs_escalation": true
+  },
+  {
+    "id": "TKT-102",
+    "text": "New contractor Jordan needs read-only access to the release-docs repository before Monday's onboarding session.",
+    "expected_category": "access",
+    "expected_severity": "medium",
+    "expected_needs_escalation": false
+  },
+  {
+    "id": "TKT-103",
+    "text": "Our team was double-billed on the October seat invoice (#INV-4410). Please issue a credit or clarify.",
+    "expected_category": "billing",
+    "expected_severity": "high",
+    "expected_needs_escalation": true
+  },
+  {
+    "id": "TKT-104",
+    "text": "Would love a dark-mode toggle and keyboard shortcut for jumping between saved evaluation runs.",
+    "expected_category": "feature_request",
+    "expected_severity": "low",
+    "expected_needs_escalation": false
+  },
+  {
+    "id": "TKT-105",
+    "text": "Dashboard chart flickers briefly on Safari 18 when resizing the browser window, though all numbers stay accurate.",
+    "expected_category": "bug",
+    "expected_severity": "low",
+    "expected_needs_escalation": false
+  }
+]

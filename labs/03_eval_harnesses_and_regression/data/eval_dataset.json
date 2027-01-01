@@ -1,0 +1,30 @@
+[
+  {
+    "id": "EV-01",
+    "question": "Which port binding should local demo harnesses use?",
+    "context": "Local demo harnesses must bind strictly to loopback 127.0.0.1 and never public interfaces.",
+    "expected_label": "loopback",
+    "expected_keywords": ["loopback", "127.0.0.1"]
+  },
+  {
+    "id": "EV-02",
+    "question": "What is the escalation window for critical production incidents?",
+    "context": "Critical production incidents blocking releases must be escalated to on-call within 15 minutes.",
+    "expected_label": "15_minutes",
+    "expected_keywords": ["15", "minutes", "on-call"]
+  },
+  {
+    "id": "EV-03",
+    "question": "How should live API keys be supplied?",
+    "context": "Load live API keys from environment variables or an approved secrets manager, never hardcoded.",
+    "expected_label": "env_vars",
+    "expected_keywords": ["environment", "variables", "secrets"]
+  },
+  {
+    "id": "EV-04",
+    "question": "Which Python versions does CI test?",
+    "context": "Pull requests run policy checks, ruff, compileall, and pytest on Python 3.11 and 3.12.",
+    "expected_label": "py_311_312",
+    "expected_keywords": ["3.11", "3.12", "pytest"]
+  }
+]

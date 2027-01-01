@@ -1,0 +1,27 @@
+[
+  {
+    "id": "CI-01",
+    "title": "CI Pull Request Checks",
+    "text": "Every pull request targeting main must pass policy checks, ruff linting, Python bytecode compilation, and pytest on Python 3.11 and 3.12 before merge."
+  },
+  {
+    "id": "SEC-01",
+    "title": "Credential Handling Policy",
+    "text": "Never hardcode API keys, access tokens, or private keys in source code or unit tests. Load live credentials from environment variables or an approved secrets manager."
+  },
+  {
+    "id": "SEC-02",
+    "title": "Loopback Demo Endpoints",
+    "text": "Optional live model demonstrations must bind strictly to loopback (127.0.0.1) or an approved internal endpoint. Do not expose local harnesses to public network interfaces."
+  },
+  {
+    "id": "OPS-01",
+    "title": "Incident Escalation SLA",
+    "text": "Critical production incidents blocking releases must be escalated to the on-call engineer within 15 minutes and logged in the incident tracker with timeline notes."
+  },
+  {
+    "id": "DOC-01",
+    "title": "Offline Lab Reproducibility",
+    "text": "Classroom labs must run offline using deterministic stub providers and curated sample datasets so grading remains repeatable without external rate limits."
+  }
+]
